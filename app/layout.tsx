@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { OutboundClicks, RoutePageViews } from "@/components/site-analytics";
+import { GA_MEASUREMENT_ID } from "@/lib/ga";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -56,7 +60,14 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <OutboundClicks />
+        <Suspense fallback={null}>
+          <RoutePageViews />
+        </Suspense>
+      </body>
+      <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
     </html>
   );
 }
